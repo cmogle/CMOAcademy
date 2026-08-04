@@ -4,10 +4,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const surfaces = [
   {
-    href: '/learn',
-    title: 'Self-serve',
-    description: 'Move through the curriculum at your own pace.',
-    cta: 'Start learning',
+    href: '/academy',
+    title: 'AI collaboration playbooks',
+    description: 'Seven practical playbooks from choosing the workflow through verification.',
+    cta: 'Open the academy',
+  },
+  {
+    href: '/syllabus',
+    title: 'Syllabus',
+    description: 'See the full learning spine, phases, exercises, and capstone.',
+    cta: 'View the syllabus',
   },
   {
     href: '/workshop',
@@ -39,7 +45,7 @@ export default function Home() {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {surfaces.map((s) => (
           <Card key={s.href}>
             <CardHeader>

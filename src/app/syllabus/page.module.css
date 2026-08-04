@@ -1,0 +1,470 @@
+.page {
+  --bg: #07111f;
+  --bg-soft: #0d1a2d;
+  --panel: rgba(10, 19, 34, 0.76);
+  --panel-strong: rgba(12, 26, 46, 0.92);
+  --border: rgba(201, 162, 39, 0.2);
+  --border-strong: rgba(201, 162, 39, 0.44);
+  --text: #f8fafc;
+  --muted: #9ab0c8;
+  --muted-strong: #d9e5f2;
+  --accent: #c9a227;
+  --accent-soft: rgba(201, 162, 39, 0.14);
+  --blue: #74a8ff;
+
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(201, 162, 39, 0.16), transparent 26%),
+    radial-gradient(circle at 80% 0%, rgba(116, 168, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, #06101c 0%, var(--bg) 100%);
+  position: relative;
+  overflow: clip;
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 85%);
+}
+
+.heroGlow,
+.heroMesh {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.heroGlow {
+  width: 360px;
+  height: 360px;
+  top: 120px;
+  left: -120px;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.28);
+}
+
+.heroMesh {
+  width: 420px;
+  height: 420px;
+  top: 220px;
+  right: -120px;
+  border-radius: 50%;
+  background: rgba(116, 168, 255, 0.22);
+}
+
+.header,
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 26px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.headerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.headerNav a {
+  color: var(--muted-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+}
+
+.main {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 42px 24px 96px;
+  display: grid;
+  gap: 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.78fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.heroCopy,
+.heroPanel,
+.principleCard,
+.playbookCard,
+.phaseCard,
+.capstoneBoard,
+.finalCallout {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.16);
+}
+
+.heroCopy {
+  padding: 40px;
+  border-radius: 34px;
+}
+
+.eyebrow,
+.sectionEyebrow,
+.panelLabel,
+.columnLabel,
+.playbookIndex {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.heroCopy h1,
+.sectionHeading h2,
+.playbookCard h3,
+.phaseCard h3,
+.capstoneStep h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.heroCopy h1 {
+  max-width: 10ch;
+  font-size: clamp(3.2rem, 6vw, 5.8rem);
+  line-height: 0.94;
+  margin: 16px 0 22px;
+}
+
+.heroText,
+.sectionText,
+.playbookSummary,
+.phaseCard p,
+.capstoneStep p,
+.panelNote p,
+.finalCallout p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.heroText {
+  max-width: 62ch;
+  font-size: 1.04rem;
+}
+
+.heroText strong,
+.finalCallout strong {
+  color: var(--muted-strong);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primaryAction,
+.secondaryAction {
+  min-height: 48px;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.primaryAction {
+  background: var(--accent);
+  color: #07111f;
+}
+
+.secondaryAction {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.heroPanel {
+  padding: 26px;
+  border-radius: 30px;
+  background: var(--panel-strong);
+  display: grid;
+  gap: 22px;
+}
+
+.spineList {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.spineList li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.8rem 0.95rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.spineList span {
+  min-width: 2.5rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+}
+
+.spineList strong {
+  font-size: 1rem;
+  color: var(--muted-strong);
+}
+
+.panelNote {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sectionHeading {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.98;
+}
+
+.principlesGrid,
+.phaseGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.principleCard {
+  padding: 22px;
+  border-radius: 22px;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.playbookList {
+  display: grid;
+  gap: 22px;
+}
+
+.playbookCard {
+  padding: 28px;
+  border-radius: 30px;
+}
+
+.playbookIntro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.playbookCard h3 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  line-height: 1;
+  margin-top: 8px;
+}
+
+.playbookStrap {
+  max-width: 22ch;
+  text-align: right;
+  color: var(--blue);
+  font-size: 0.98rem;
+}
+
+.playbookColumns {
+  margin-top: 22px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.playbookColumns > div,
+.phaseCard,
+.capstoneStep {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.playbookColumns ul {
+  margin-top: 10px;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.artifactRow {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.artifactChips,
+.phaseModules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.artifactChip,
+.phaseModules span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+}
+
+.phaseGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.phaseCard {
+  display: grid;
+  gap: 16px;
+}
+
+.phaseCard h3 {
+  font-size: 1.35rem;
+}
+
+.capstoneBoard {
+  border-radius: 34px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.capstoneStep {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.capstoneStep span {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.finalCallout {
+  margin-top: 20px;
+  border-radius: 26px;
+  padding: 22px;
+}
+
+@media (max-width: 1120px) {
+  .principlesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phaseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .playbookIntro {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .playbookStrap {
+    text-align: left;
+  }
+
+  .playbookColumns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .main {
+    gap: 56px;
+    padding-bottom: 72px;
+  }
+
+  .heroCopy,
+  .heroPanel,
+  .playbookCard,
+  .capstoneBoard,
+  .finalCallout {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .principlesGrid,
+  .phaseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .capstoneStep {
+    grid-template-columns: 1fr;
+  }
+}
